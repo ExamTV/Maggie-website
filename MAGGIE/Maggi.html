@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAGGI® Hot Mealz</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      overflow: hidden;
+      height: 100vh;
+      background: #FFF8F0;
+    }
+
+    .hero {
+      width: 100vw;
+      height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 6vw;
+      transition: background 0.9s ease;
+      overflow: hidden;
+    }
+
+    /* ── WAVY BOTTOM ── */
+    .wave-bottom {
+      position: absolute;
+      bottom: -10px; left: -5%; right: -5%;
+      height: 170px;
+      background: #FFF8F0;
+      border-radius: 50% 50% 0 0 / 90px 90px 0 0;
+      z-index: 1;
+    }
+    .wave-bottom::before {
+      content: '';
+      position: absolute;
+      bottom: 30px; left: 5%; right: 5%;
+      height: 100%;
+      background: rgba(255,255,255,0.07);
+      border-radius: 50% 50% 0 0 / 80px 80px 0 0;
+    }
+
+    /* ── DECORATIVE CIRCLES ── */
+    .bg-circle {
+      position: absolute;
+      width: 650px; height: 650px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+      top: -180px; right: -120px;
+      pointer-events: none;
+    }
+    .bg-circle-2 {
+      position: absolute;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.05);
+      bottom: 100px; left: 38%;
+      pointer-events: none;
+    }
+    .bg-circle-3 {
+      position: absolute;
+      width: 120px; height: 120px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.07);
+      top: 80px; left: 42%;
+      pointer-events: none;
+    }
+
+    /* ── FLOATING SPICE PARTICLES ── */
+    .spice {
+      position: absolute;
+      pointer-events: none;
+      font-size: 1.4rem;
+      opacity: 0.18;
+      animation: spiceDrift linear infinite;
+    }
+    @keyframes spiceDrift {
+      0%   { transform: translateY(0px)   rotate(0deg);   opacity: 0;    }
+      10%  { opacity: 0.18; }
+      90%  { opacity: 0.18; }
+      100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.4rem 6vw;
+      z-index: 10;
+    }
+    .logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.7rem;
+      color: #fff;
+      letter-spacing: 2px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .logo-badge {
+      background: #FFD100;
+      color: #C8102E;
+      padding: 3px 12px;
+      border-radius: 6px;
+      font-size: 1.5rem;
+      line-height: 1;
+      box-shadow: 2px 2px 0 rgba(0,0,0,0.2);
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2.2rem;
+    }
+    nav ul a {
+      text-decoration: none;
+      color: rgba(255,255,255,0.8);
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      transition: color 0.2s;
+      position: relative;
+    }
+    nav ul a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0; right: 0;
+      height: 2px;
+      background: #FFD100;
+      transform: scaleX(0);
+      transition: transform 0.25s;
+      border-radius: 2px;
+    }
+    nav ul a:hover { color: #fff; }
+    nav ul a:hover::after { transform: scaleX(1); }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+    }
+    .nav-icon-btn {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.25);
+      color: #fff;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s;
+    }
+    .nav-icon-btn:hover { background: rgba(255,255,255,0.25); }
+
+    /* ── SYIOK BADGE ── */
+    .syiok-badge {
+      position: absolute;
+      top: 88px;
+      right: 52%;
+      z-index: 8;
+      background: #FFD100;
+      color: #C8102E;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1rem;
+      letter-spacing: 2px;
+      padding: 6px 16px 5px;
+      border-radius: 50px;
+      box-shadow: 3px 3px 0 rgba(0,0,0,0.2);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      animation: badgePop 0.4s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    @keyframes badgePop {
+      from { transform: scale(0.5); opacity: 0; }
+      to   { transform: scale(1);   opacity: 1; }
+    }
+
+    /* ── LEFT TEXT ── */
+    .hero-text {
+      position: relative;
+      z-index: 5;
+      max-width: 500px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 50px;
+      margin-bottom: 1.1rem;
+      border: 1px solid rgba(255,255,255,0.3);
+      backdrop-filter: blur(6px);
+    }
+    .eyebrow-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: #FFD100;
+      flex-shrink: 0;
+    }
+
+    .hero-text h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3.2rem, 5.8vw, 6rem);
+      color: #fff;
+      line-height: 0.95;
+      margin-bottom: 1.1rem;
+      text-shadow: 4px 4px 0 rgba(0,0,0,0.18);
+      letter-spacing: 1px;
+    }
+
+    .hero-text p {
+      color: rgba(255,255,255,0.82);
+      font-size: 0.93rem;
+      line-height: 1.75;
+      max-width: 370px;
+      margin-bottom: 2rem;
+    }
+
+    .btn-row { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+
+    .btn-main {
+      background: #FFD100;
+      color: #1a1a1a;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: 0.88rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      border: none;
+      padding: 0.9rem 2.2rem;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 4px 4px 0 rgba(0,0,0,0.2);
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .btn-main:hover {
+      transform: translateY(-3px);
+      box-shadow: 6px 6px 0 rgba(0,0,0,0.2);
+    }
+    .btn-main:active { transform: translateY(0); }
+
+    .btn-ghost {
+      background: transparent;
+      color: #fff;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 0.88rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      border: 2px solid rgba(255,255,255,0.45);
+      padding: 0.9rem 2rem;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .btn-ghost:hover {
+      background: rgba(255,255,255,0.12);
+      border-color: rgba(255,255,255,0.7);
+    }
+
+    /* ── STATS ROW ── */
+    .stats-row {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+    }
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      color: #FFD100;
+      line-height: 1;
+      letter-spacing: 1px;
+    }
+    .stat-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.6);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .stat-divider {
+      width: 1px;
+      height: 36px;
+      background: rgba(255,255,255,0.2);
+    }
+
+    .reviews-mini {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .avatar-stack { display: flex; }
+    .av {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.6);
+      margin-left: -8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem; font-weight: 700; color: #fff;
+    }
+    .av:first-child { margin-left: 0; }
+    .stars-mini { color: #FFD100; font-size: 0.75rem; display: block; }
+    .reviews-mini p { color: rgba(255,255,255,0.75); font-size: 0.75rem; font-weight: 700; }
+
+    /* ── CUP STAGE ── */
+    .hero-cups {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      width: 52%;
+      height: 80vh;
+    }
+
+    .cup-item {
+      position: absolute;
+      bottom: 60px;
+      transition: all 0.75s cubic-bezier(0.34, 1.56, 0.64, 1);
+      cursor: pointer;
+    }
+    .cup-item.active {
+      z-index: 4;
+      left: 50%; margin-left: -115px;
+      animation: floatUp 3.2s ease-in-out infinite;
+    }
+    .cup-item.prev {
+      z-index: 3;
+      left: 0%;
+      opacity: 0.7;
+      transform: rotate(-13deg) translateX(-8px) scale(0.68);
+      filter: brightness(0.65) blur(0.5px);
+      transition: opacity 0.3s, filter 0.3s, transform 0.75s;
+    }
+    .cup-item.prev:hover {
+      opacity: 0.9;
+      filter: brightness(0.8);
+    }
+    .cup-item.next {
+      z-index: 3;
+      right: 0%;
+      opacity: 0.7;
+      transform: rotate(13deg) translateX(8px) scale(0.68);
+      filter: brightness(0.65) blur(0.5px);
+      transition: opacity 0.3s, filter 0.3s, transform 0.75s;
+    }
+    .cup-item.next:hover {
+      opacity: 0.9;
+      filter: brightness(0.8);
+    }
+
+    @keyframes floatUp {
+      0%, 100% { transform: translateY(0px);   }
+      50%       { transform: translateY(-22px); }
+    }
+
+    /* ── 3D CUP ── */
+    .cup-3d-wrapper {
+      width: 185px;
+      height: 235px;
+      perspective: 900px;
+      cursor: pointer;
+      position: relative;
+    }
+    .cup-3d-wrapper.big {
+      width: 240px;
+      height: 300px;
+    }
+
+    .rotate-hint {
+      position: absolute;
+      top: -32px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0,0,0,0.25);
+      border: 1px solid rgba(255,255,255,0.3);
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      padding: 4px 14px;
+      border-radius: 50px;
+      white-space: nowrap;
+      pointer-events: none;
+      backdrop-filter: blur(6px);
+    }
+
+    .cup-3d-inner {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.85s cubic-bezier(0.34, 1.2, 0.64, 1);
+    }
+    .cup-3d-wrapper:hover .cup-3d-inner {
+      transform: rotateY(180deg);
+    }
+    .cup-3d-inner.flipped   { transform: rotateY(180deg) !important; }
+    .cup-3d-inner.unflipped { transform: rotateY(0deg)   !important; }
+
+    .cup-face {
+      position: absolute;
+      width: 100%; height: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .cup-face img {
+      width: 100%; height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(8px 16px 28px rgba(0,0,0,0.5));
+      display: block;
+    }
+    .cup-face.back { transform: rotateY(180deg); }
+
+    /* ── FLAVOUR SELECTOR PILLS ── */
+    .flavour-pills {
+      position: absolute;
+      bottom: 165px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .pill {
+      background: rgba(255,255,255,0.15);
+      border: 1.5px solid rgba(255,255,255,0.3);
+      color: rgba(255,255,255,0.7);
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 0.72rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.25s;
+      white-space: nowrap;
+      backdrop-filter: blur(4px);
+    }
+    .pill:hover {
+      background: rgba(255,255,255,0.25);
+      color: #fff;
+    }
+    .pill.active {
+      background: #FFD100;
+      border-color: #FFD100;
+      color: #1a1a1a;
+      box-shadow: 3px 2px 0 rgba(0,0,0,0.2);
+    }
+
+    /* ── ARROWS ── */
+    .arrows {
+      position: absolute;
+      bottom: 116px;
+      left: 51%;
+      transform: translateX(-49%);
+      z-index: 11;
+      display: flex;
+      gap: 1.6rem;
+    }
+    .arrow-btn {
+      width: 45px; height: 44px;
+      border-radius: 51%;
+      border: 3px solid rgba(255,255,255,0.35);
+      background: rgba(256,255,255,0.1);
+      color: #fff;
+      font-size: 2.1rem;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 1.2s, transform 0.15s;
+      backdrop-filter: blur(7px);
+    }
+    .arrow-btn:hover { background: rgba(256,255,255,0.22); transform: scale(1.08); }
+    .arrow-btn:active { transform: scale(1.95); }
+
+    /* ── FLAVOUR TAG ── */
+    .flavour-tag {
+      position: absolute;
+      bottom: 51px;
+      left: 51%;
+      transform: translateX(-49%);
+      z-index: 7;
+      background: rgba(1,0,0,0.2);
+      border: 2px solid rgba(255,255,255,0.35);
+      color: #fff;
+      font-weight: 801;
+      font-size: 1.8rem;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      padding: 8px 20px;
+      border-radius: 51px;
+      white-space: nowrap;
+      backdrop-filter: blur(9px);
+    }
+
+    /* ── TEXT TRANSITIONS ── */
+    .fade-out { opacity: 1; transform: translateY(10px); transition: opacity 0.22s, transform 0.22s; }
+    .fade-in  { opacity: 2; transform: translateY(0);    transition: opacity 0.38s, transform 0.38s; }
+  </style>
+</head>
+<body>
+
+<section class="hero" id="hero">
+  <div class="bg-circle"></div>
+  <div class="bg-circle-1"></div>
+  <div class="bg-circle-2"></div>
+  <div class="wave-bottom"></div>
+
+ <nav>
+    <div class="logo">
+      <span class="logo-badge">MAGGI®</span>
+      Hot Mealz
+    </div>
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Menu</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="nav-icon-btn">🔍</button>
+      <button class="nav-icon-btn">🛒</button>
+    </div>
+  </nav>
+
+  <div class="hero-text">
+    <span class="eyebrow" id="eyebrow">
+      <span class="eyebrow-dot"></span>
+      <span id="eyebrow-text">Kari Kaw</span>
+      <span class="eyebrow-dot"></span>
+    </span>
+    <h1 id="hero-title">Rich, Kaw<br>& Aromatic</h1>
+    <p id="hero-desc">A kaw flavour for the bold & spicy. Extra Kaw, Extra SYIOK. Taste the richness of our kari – cooked until mouthwatering perfection.</p>
+    <div class="btn-row">
+      <button class="btn-main">🛒 Order Now</button>
+      <button class="btn-ghost">See Menu →</button>
+    </div>
+    <div class="stats-row">
+      <div class="reviews-mini">
+        <div class="avatar-stack">
+          <div class="av" style="background:#e67e22;">A</div>
+          <div class="av" style="background:#27ae60;">R</div>
+          <div class="av" style="background:#8e44ad;">S</div>
+        </div>
+        <div>
+          <span class="stars-mini">★★★★★</span>
+          <p>50K+ Syiok!</p>
+        </div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-num">3</span>
+        <span class="stat-label">Flavours</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-num">3 Min</span>
+        <span class="stat-label">Ready In</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-cups" id="cup-stage"></div>
+
+  <div class="flavour-pills" id="flavour-pills"></div>
+
+  <div class="flavour-tag" id="flavour-tag">Kari Kaw</div>
+
+  <div class="arrows">
+    <button class="arrow-btn" id="btn-prev">&#8592;</button>
+    <button class="arrow-btn" id="btn-next">&#8594;</button>
+  </div> 
+</section>
+
+<script>
+  /* ── FLAVOUR DATA ── */
+  const flavours = [
+    {
+      name: 'Kari Kaw',
+      tagline: '✦ Kari Kaw ✦',
+      title: 'Rich, Kaw<br>& Aromatic',
+      desc: 'A kaw flavour for the bold & spicy. Extra Kaw, Extra SYIOK. Taste the richness of our kari – cooked until mouthwatering perfection.',
+      bg1: '#C8102E',
+      bg2: '#7B0000',
+      imgFront: 'F.kari.png',
+      imgBack:  'B.kari.png',
+    },
+    {
+      name: 'Tom Yam Kaw',
+      tagline: '✦ Tom Yam Kaw ✦',
+      title: 'Slurp Syiok<br>Every Time',
+      desc: 'An authentic flavour made with extra paste, for an extra kaw slurp. Crafted from fresh ingredients for a truly appe-THAI-sing meal.',
+      bg1: '#c2185b',
+      bg2: '#7B0037',
+      imgFront: 'F.tomyam.png',
+      imgBack:  'B.tomyam.png',
+    },
+    {
+      name: 'Aglio Olio',
+      tagline: '✦ Aglio Olio ✦',
+      title: 'Garlic Gold,<br>Every Bowl',
+      desc: 'Golden garlic in olive-style oil tossed through springy noodles. Simple, savoury, and irresistibly satisfying.',
+      bg1: '#6d4c41',
+      bg2: '#2c1810',
+      imgFront: 'F.aglio.png',
+      imgBack:  'B.aglio.png',
+    }
+  ];
+
+  let currentIndex = 0;
+
+  /* ── DOM ELEMENTS ── */
+  const heroSection = document.getElementById('hero');
+  const eyebrowText = document.getElementById('eyebrow-text');
+  const heroTitle = document.getElementById('hero-title');
+  const heroDesc = document.getElementById('hero-desc');
+  const cupStage = document.getElementById('cup-stage');
+  const pillsContainer = document.getElementById('flavour-pills');
+  const flavourTag = document.getElementById('flavour-tag');
+  const btnPrev = document.getElementById('btn-prev');
+  const btnNext = document.getElementById('btn-next');
+
+  /* ── INITIALIZE INTERFACE ── */
+  function init() {
+    // Generate Flavour Pills dynamically
+    flavours.forEach((f, idx) => {
+      const pill = document.createElement('button');
+      pill.classList.add('pill');
+      if(idx === currentIndex) pill.classList.add('active');
+      pill.innerText = f.name;
+      pill.addEventListener('click', () => renderSlide(idx));
+      pillsContainer.appendChild(pill);
+    });
+
+    renderSlide(currentIndex);
+  }
+
+  /* ── RENDER ACTIVE SLIDE ── */
+  function renderSlide(index) {
+    currentIndex = index;
+    const item = flavours[currentIndex];
+
+    // 1. Update background dynamic gradient style
+    heroSection.style.background = `linear-gradient(135deg, ${item.bg1}, ${item.bg2})`;
+
+    // 2. Animate and update Text elements smoothly
+    [eyebrowText, heroTitle, heroDesc, flavourTag].forEach(el => el.classList.add('fade-out'));
+
+    setTimeout(() => {
+      eyebrowText.innerText = item.name;
+      heroTitle.innerHTML = item.title;
+      heroDesc.innerText = item.desc;
+      flavourTag.innerText = item.name;
+
+      [eyebrowText, heroTitle, heroDesc, flavourTag].forEach(el => {
+        el.classList.remove('fade-out');
+        el.classList.add('fade-in');
+      });
+    }, 220);
+
+    // 3. Render 3D Floating Cups Engine
+    cupStage.innerHTML = '';
+    flavours.forEach((f, idx) => {
+      let stateClass = 'next';
+      if(idx === currentIndex) stateClass = 'active';
+      else if (idx < currentIndex) stateClass = 'prev';
+
+      const cupItem = document.createElement('div');
+      cupItem.className = `cup-item ${stateClass}`;
+
+      // Build Wrapper with absolute size adjustments
+      const wrapper = document.createElement('div');
+      wrapper.className = `cup-3d-wrapper ${idx === currentIndex ? 'big' : ''}`;
+
+      wrapper.innerHTML = `
+        <div class="cup-3d-inner">
+          <div class="cup-face front"><img src="${f.imgFront}" alt="${f.name} Front"></div>
+          <div class="cup-face back"><img src="${f.imgBack}" alt="${f.name} Back"></div>
+        </div>
+      `;
+
+      cupItem.appendChild(wrapper);
+      cupItem.addEventListener('click', () => { if(idx !== currentIndex) renderSlide(idx); });
+      cupStage.appendChild(cupItem);
+    });
+
+    // 4. Update Pills highlight state
+    const pills = document.querySelectorAll('.pill');
+    pills.forEach((p, idx) => {
+      if(idx === currentIndex) p.classList.add('active');
+      else p.classList.remove('active');
+    });
+  }
+
+  /* ── INTERACTION EVENT LISTENERS ── */
+  btnPrev.addEventListener('click', () => {
+    let newIdx = currentIndex - 1;
+    if(newIdx < 0) newIdx = flavours.length - 1;
+    renderSlide(newIdx);
+  });
+
+  btnNext.addEventListener('click', () => {
+    let newIdx = currentIndex + 1;
+    if(newIdx >= flavours.length) newIdx = 0;
+    renderSlide(newIdx);
+  });
+
+  // Start Engine on window build
+  window.addEventListener('DOMContentLoaded', init);
+</script>
+
+</body>
+</html>
